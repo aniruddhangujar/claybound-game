@@ -1,0 +1,6 @@
+{
+  "name": "CLAYBOUND",
+  "description": "A handmade claymation-inspired 2D adventure platformer set in a sculpted miniature forest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
