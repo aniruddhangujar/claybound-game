@@ -5,7 +5,10 @@ import {
   ClayBonusStarIcon,
   ClayChestIcon,
   ClayCloseIcon,
+  ClayGitHubIcon,
+  ClayGmailIcon,
   ClayKeyIcon,
+  ClayLinkedInIcon,
   ClaySoundIcon,
   ClaySparkleIcon,
   ClaySproutTrim,
@@ -192,6 +195,43 @@ export function CreditsModal({ onClose }: { onClose: () => void }) {
           <p className="text-[13px] sm:text-sm font-semibold text-[#5e422e]">
             TypeScript · Phaser 3 (Arcade Physics) · HTML5 Canvas · React 19 · Vite · Tailwind CSS · Web Audio Procedural Synthesizer
           </p>
+        </div>
+
+        <div className="clay-groove" />
+        <div className="space-y-2">
+          <h3 className="font-display font-bold text-base text-[#362216]">
+            Creator &amp; Contact
+          </h3>
+          <nav
+            aria-label="Creator contact and social links"
+            className="clay-recess px-3 pt-2.5 pb-3.5 flex flex-wrap items-center gap-2.5"
+          >
+            <a
+              href="https://www.linkedin.com/in/aniruddhangujar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="clay-button-secondary clay-grain inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-extrabold no-underline cursor-pointer whitespace-nowrap"
+            >
+              <ClayLinkedInIcon size={18} />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="mailto:aniruddhangujar@gmail.com"
+              className="clay-button-secondary clay-grain inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-extrabold no-underline cursor-pointer max-w-full"
+            >
+              <ClayGmailIcon size={18} />
+              <span className="truncate">aniruddhangujar@gmail.com</span>
+            </a>
+            <a
+              href="https://github.com/aniruddhangujar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="clay-button-secondary clay-grain inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-extrabold no-underline cursor-pointer whitespace-nowrap"
+            >
+              <ClayGitHubIcon size={18} />
+              <span>GitHub</span>
+            </a>
+          </nav>
         </div>
 
         <div className="clay-groove" />

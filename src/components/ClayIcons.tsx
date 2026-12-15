@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { SpeakerPortraitKind } from '../game/gameState';
 
 export type PipMood = 'curious' | 'happy' | 'surprised' | 'determined' | 'celebrating';
@@ -839,6 +839,149 @@ export function ClayHandIcon({ size = 22 }: { size?: number }) {
         d="M9 14 V7.5 C9 6.5 10.6 6.5 10.6 7.5 V12 M10.6 12 V6 C10.6 5 12.4 5 12.4 6 V12 M12.4 12 V6.5 C12.4 5.5 14.2 5.5 14.2 6.5 V12 M14.2 12 V8 C14.2 7 16 7 16 8 V14.5 C16 17.8 14 20 11 20 C8.2 20 6.5 18 6.5 15.2 V12.5 C6.5 11.4 8.2 11.4 8.2 12.5 V14"
         fill="#fffaf0"
       />
+    </svg>
+  );
+}
+
+/**
+ * Borderless 3D-sculpted forest-moss clay contact bubble icon.
+ */
+export function ClayContactIcon({ size = 16 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" className="shrink-0" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${uid}-bg`} cx="28%" cy="22%" r="84%">
+          <stop offset="0%" stopColor="#69aa5e" />
+          <stop offset="56%" stopColor="#356c37" />
+          <stop offset="100%" stopColor="#1d4220" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M13 3.2 C6.9 3.2 2.4 7.1 2.4 12.1 C2.4 15.1 4.0 17.7 6.5 19.3 L5.2 22.8 C5.0 23.3 5.5 23.7 6.0 23.5 L10.2 21.3 C11.1 21.5 12.0 21.6 13 21.6 C19.1 21.6 23.6 17.7 23.6 12.1 C23.6 7.1 19.1 3.2 13 3.2 Z"
+        fill={`url(#${uid}-bg)`}
+      />
+      <ellipse cx="9.2" cy="7.4" rx="3.8" ry="1.4" transform="rotate(-18 9.2 7.4)" fill="#d6f5c4" opacity="0.46" />
+      <g opacity="0.35">
+        <circle cx="8.6" cy="13.0" r="1.45" fill="#18381a" />
+        <circle cx="13.2" cy="13.0" r="1.45" fill="#18381a" />
+        <circle cx="17.8" cy="13.0" r="1.45" fill="#18381a" />
+      </g>
+      <circle cx="8.4" cy="12.4" r="1.45" fill="#fffaf0" />
+      <circle cx="13.0" cy="12.4" r="1.45" fill="#fffaf0" />
+      <circle cx="17.6" cy="12.4" r="1.45" fill="#fffaf0" />
+    </svg>
+  );
+}
+
+/**
+ * Borderless 3D-sculpted ceramic-blue clay LinkedIn icon.
+ */
+export function ClayLinkedInIcon({ size = 18 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" className="shrink-0" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${uid}-bg`} cx="28%" cy="22%" r="84%">
+          <stop offset="0%" stopColor="#7ec8eb" />
+          <stop offset="56%" stopColor="#3c83b3" />
+          <stop offset="100%" stopColor="#225375" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="2" width="22" height="22" rx="7" fill={`url(#${uid}-bg)`} />
+      <ellipse cx="8.6" cy="6.2" rx="4.2" ry="1.5" fill="#e6f7ff" opacity="0.42" />
+      <g transform="translate(0.4 0.8)" opacity="0.35">
+        <circle cx="8.2" cy="8.3" r="1.55" fill="#183d57" />
+        <path d="M8.2 11.8 V17.8" stroke="#183d57" strokeWidth="2.5" strokeLinecap="round" />
+        <path
+          d="M12.6 17.8 V11.8 M12.6 13.8 C12.8 11.7 14.3 11.1 15.8 11.1 C17.5 11.1 18.2 12.2 18.2 13.9 V17.8"
+          stroke="#183d57"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      <circle cx="8.2" cy="8.3" r="1.55" fill="#fffaf0" />
+      <path d="M8.2 11.8 V17.8" stroke="#fffaf0" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M12.6 17.8 V11.8 M12.6 13.8 C12.8 11.7 14.3 11.1 15.8 11.1 C17.5 11.1 18.2 12.2 18.2 13.9 V17.8"
+        stroke="#fffaf0"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Borderless 3D-sculpted putty-and-terracotta clay Gmail envelope icon.
+ */
+export function ClayGmailIcon({ size = 18 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" className="shrink-0" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${uid}-env`} cx="26%" cy="20%" r="86%">
+          <stop offset="0%" stopColor="#fffdf7" />
+          <stop offset="58%" stopColor="#f2e4ca" />
+          <stop offset="100%" stopColor="#cfb994" />
+        </radialGradient>
+        <radialGradient id={`${uid}-flap`} cx="28%" cy="20%" r="86%">
+          <stop offset="0%" stopColor="#f08866" />
+          <stop offset="56%" stopColor="#c84b31" />
+          <stop offset="100%" stopColor="#882714" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="4.5" width="22" height="17" rx="5.2" fill={`url(#${uid}-env)`} />
+      <path
+        d="M5.6 18.3 V9.1 L13 14.5 L20.4 9.1 V18.3"
+        stroke="#9e7f5a"
+        strokeWidth="3.0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.28"
+      />
+      <path
+        d="M5.6 17.8 V8.4 L13 13.8 L20.4 8.4 V17.8"
+        stroke={`url(#${uid}-flap)`}
+        strokeWidth="3.0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M6.4 8.6 L12.4 13" stroke="#ffd2bf" strokeWidth="0.95" strokeLinecap="round" opacity="0.6" />
+    </svg>
+  );
+}
+
+/**
+ * Borderless 3D-sculpted warm espresso-bark clay GitHub medallion icon.
+ */
+export function ClayGitHubIcon({ size = 18 }: { size?: number }) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" fill="none" className="shrink-0" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${uid}-bg`} cx="28%" cy="22%" r="84%">
+          <stop offset="0%" stopColor="#735542" />
+          <stop offset="56%" stopColor="#3b261a" />
+          <stop offset="100%" stopColor="#21140d" />
+        </radialGradient>
+        <clipPath id={`${uid}-clip`}>
+          <circle cx="13" cy="13" r="10.5" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${uid}-clip)`}>
+        <circle cx="13" cy="13" r="10.5" fill="#fffaf0" />
+        <path
+          transform="translate(0.28 0.28) scale(1.06)"
+          fill={`url(#${uid}-bg)`}
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+        />
+      </g>
+      <ellipse cx="9.2" cy="6.6" rx="3.4" ry="1.4" transform="rotate(-24 9.2 6.6)" fill="#e8d4be" opacity="0.32" />
     </svg>
   );
 }

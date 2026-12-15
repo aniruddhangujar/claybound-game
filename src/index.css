@@ -434,6 +434,50 @@
   animation: clayWiggle 2.4s steps(3, end) infinite;
 }
 
+@keyframes clayExtendLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scale(0.86) rotate(1.4deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.03) rotate(-0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes clayExtendUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86) rotate(-1.2deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.clay-contact-item {
+  animation: clayExtendUp 190ms steps(4, end) backwards;
+}
+
+@media (min-width: 1024px) {
+  .clay-contact-item {
+    animation-name: clayExtendLeft;
+  }
+}
+
+.clay-contact-delay-1 { animation-delay: 0ms; }
+.clay-contact-delay-2 { animation-delay: 45ms; }
+.clay-contact-delay-3 { animation-delay: 90ms; }
+
 /* ============================================================================
  * Miniature Clay Film-Set Camera Framing & Warm Tungsten Cinema Lighting
  * ============================================================================ */
@@ -503,7 +547,8 @@
   .clay-pupil-look,
   .clay-eye-blink,
   .clay-puppet-nod,
-  .clay-wiggle {
+  .clay-wiggle,
+  .clay-contact-item {
     animation: none;
   }
 
