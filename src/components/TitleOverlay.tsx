@@ -1,10 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { formatDuration, LevelRecordsMap } from '../game/gameState';
 import { LEVELS } from '../game/levelData';
 import {
   ClayBonusStarIcon,
   ClayboundLogo,
   ClayChestIcon,
+  ClayContactIcon,
+  ClayGitHubIcon,
+  ClayGmailIcon,
+  ClayLinkedInIcon,
   ClaySoundIcon,
   ClayStarIcon,
   LevelThemeCharm,
@@ -34,14 +38,44 @@ export function TitleOverlay({
   onToggleMute,
 }: TitleOverlayProps) {
   const activeLevel = LEVELS[selectedLevelIndex] ?? LEVELS[0];
+  const [contactOpen, setContactOpen] = useState(false);
+  const contactRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (modalOpen) setContactOpen(false);
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (!contactOpen) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (contactRef.current && !contactRef.current.contains(e.target as Node)) {
+        setContactOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setContactOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [contactOpen]);
 
   // Bind Enter and Space on the title screen to launch gameplay directly
   useEffect(() => {
     if (modalOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        const tag = (e.target as HTMLElement | null)?.tagName;
-        if (tag === 'BUTTON' && (e.target as HTMLButtonElement).dataset.start !== 'true') {
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName;
+        if (
+          tag === 'A' ||
+          (tag === 'BUTTON' && (target as HTMLButtonElement).dataset.start !== 'true')
+        ) {
           return;
         }
         e.preventDefault();
@@ -198,11 +232,82 @@ export function TitleOverlay({
         </div>
       </div>
 
-      {/* Bottom Safe Margin: Single flat borderless inline control hint */}
+      {/* Bottom Safe Margin: Single flat borderless inline control hint & expandable Contact button */}
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs sm:text-[13px] font-bold tracking-wide text-[#fffaf0] drop-shadow-[0_2px_4px_rgba(24,14,8,0.92)]">
           A / D or Arrows Move · Space Jump · E Interact · Esc Pause
         </p>
+
+        <div ref={contactRef} className="relative pointer-events-auto shrink-0">
+          {contactOpen && (
+            <nav
+              id="clay-contact-drawer"
+              aria-label="Creator contact and social links"
+              className="absolute bottom-full right-0 mb-2.5 flex flex-col items-end gap-2 lg:bottom-0 lg:right-full lg:mb-0 lg:mr-2 lg:flex-row lg:items-center"
+            >
+              <a
+                href="https://www.linkedin.com/in/aniruddhangujar"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.currentTarget.blur()}
+                className="clay-button-secondary clay-grain clay-contact-item clay-contact-delay-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold no-underline cursor-pointer whitespace-nowrap"
+              >
+                <ClayLinkedInIcon size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="mailto:aniruddhangujar@gmail.com"
+                onClick={(e) => e.currentTarget.blur()}
+                className="clay-button-secondary clay-grain clay-contact-item clay-contact-delay-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold no-underline cursor-pointer max-w-[calc(100vw-2rem)]"
+              >
+                <ClayGmailIcon size={16} />
+                <span className="truncate">aniruddhangujar@gmail.com</span>
+              </a>
+              <a
+                href="https://github.com/aniruddhangujar"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.currentTarget.blur()}
+                className="clay-button-secondary clay-grain clay-contact-item clay-contact-delay-1 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold no-underline cursor-pointer whitespace-nowrap"
+              >
+                <ClayGitHubIcon size={16} />
+                <span>GitHub</span>
+              </a>
+            </nav>
+          )}
+
+          <button
+            type="button"
+            aria-expanded={contactOpen}
+            aria-controls="clay-contact-drawer"
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              setContactOpen((prev) => !prev);
+            }}
+            className="clay-button-secondary clay-grain inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+          >
+            <ClayContactIcon size={16} />
+            <span>Contact</span>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+              className={`shrink-0 transition-transform duration-150 ${
+                contactOpen ? '-rotate-90 lg:rotate-180' : 'rotate-90 lg:rotate-0'
+              }`}
+            >
+              <path
+                d="M7.5 2.5 L4 6 L7.5 9.5"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );
